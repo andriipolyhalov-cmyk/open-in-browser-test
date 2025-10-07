@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+    <script>
+        window.onload = function () {
+          // Проверим User-Agent
+          const ua = navigator.userAgent.toLowerCase();
+          const target = 'https://parimatch.onelink.me/abc123?utm_source=fb_test';
+
+          if (ua.includes('android')) {
+            const intentUrl = 'intent://parimatchuz.onelink.me/oQpL/5igdl7ca?qtag=a36448_t61326500_c5810_s&af_sub1=qtag&af_sub2=a36448_t61326500_c5810_s&af_sub3=4baa9244cd8f9b821356c5ebc6ee6b23&af_sub4=&x_pm_click=4baa9244cd8f9b821356c5ebc6ee6b23&redirect_creative_id=5810#Intent;scheme=https;package=com.android.chrome;end;';
+            window.location.href = intentUrl;
+          } else if (ua.includes('iphone') || ua.includes('ipad')) {
+            window.open(target, '_blank'); // Попытка открыть Safari
+            // fallback на тот же URL
+            setTimeout(() => window.location.href = target, 500);
+          } else {
+            window.location.href = target;
+          }
+        }
+    </script>
+</head>
+<body>
+Redirecting...
+</body>
+</html>
